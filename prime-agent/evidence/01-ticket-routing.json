@@ -1,0 +1,12 @@
+{
+  "team": "billing",
+  "severity": "critical",
+  "next_action": "Verify payout gateway status and check account settings for configuration issues",
+  "request_id": "req_50f2012ebef64101a3acad0b12e6df45",
+  "urgency": "yes",
+  "confidence": {
+    "urgency": 0.978,
+    "team_assignment": 0.95,
+    "severity": 0.49
+  }
+}

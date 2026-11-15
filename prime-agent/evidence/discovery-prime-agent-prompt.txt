@@ -1,0 +1,9 @@
+# `prime-agent prompt` (0.10.3), skill installed in ~/.prime/agent/skills/drex-decide, clean HOME. Only the drex-decide entry is kept.
+
+<skill>
+    <name>drex-decide</name>
+    <type>python</type>
+    <python_import>drex_decide</python_import>
+    <description>Ask Nace Drex for a calibrated decision about a piece of text, with probabilities and confidence instead of a guess. Use to classify, route, triage or rate something. In the Python kernel call await drex_decide(state, questions). It is already loaded, so do not import it. state is a plain string. questions is a dict of question id to a question object with &quot;type&quot; (noul, choice or score), &quot;instructions&quot;, and for choice and score a &quot;criteria&quot; (choice: dict of option to meaning; score: list of level descriptions). noul is a yes/no question and needs no criteria. The call never raises; check for &quot;error&quot; in the result.</description>
+    <location>$WORK/home/.prime/agent/skills/drex-decide/SKILL.md</location>
+  </skill>

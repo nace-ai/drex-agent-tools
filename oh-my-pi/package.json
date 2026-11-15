@@ -1,0 +1,13 @@
+{
+  "name": "drex-oh-my-pi",
+  "version": "0.1.0",
+  "description": "drex_decide tool for Oh My Pi: ask Drex yes/no, pick-one and score questions and get probabilities back",
+  "license": "Apache-2.0",
+  "type": "module",
+  "keywords": ["oh-my-pi", "omp", "drex", "nace", "decision", "agent", "extension"],
+  "homepage": "https://github.com/nace-ai/drex-agent-tools/tree/main/oh-my-pi",
+  "repository": { "type": "git", "url": "git+https://github.com/nace-ai/drex-agent-tools.git", "directory": "oh-my-pi" },
+  "omp": { "extensions": ["./index.ts"] },
+  "files": ["index.ts", "drex-client.ts", "README.md", "LICENSE"],
+  "scripts": { "test": "bun test" }
+}

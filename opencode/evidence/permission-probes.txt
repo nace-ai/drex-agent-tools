@@ -1,0 +1,18 @@
+OpenCode 1.18.34, temp project, DREX_API_KEY unset (no live Drex call), model deepinfra/deepseek-ai/DeepSeek-V4-Flash.
+Question asked: "Is there a tool named drex_decide among the tools you were given? yes or no" (model answers from its tool list).
+
+opencode.json {"permission":{"drex_decide":"deny"}}   -> No   (tool removed from the model's tool list)
+opencode.json {"permission":{"drex_decide":"ask"}}    -> yes  (and a call ran with no prompt: tool output was the missing-key error, see below)
+opencode.json {"tools":{"drex_decide":false}}         -> No
+
+"ask" run, call attempted:
+TOOL drex_decide completed 'drex_decide error: DREX_API_KEY is not set in the environment OpenCode was started from.'
+
+Control, built-in tool with ask:
+opencode.json {"permission":{"bash":"ask"}}  prompt "run echo hi"
+! permission requested: bash (echo hi); auto-rejecting
+TOOL bash error 'The user rejected permission to use this specific tool call.'
+
+Conclusion: `deny` (or tools:false) hides a custom tool; `ask` is ignored for custom tools because tool() tools never raise a permission request themselves.
+No-key run (loading proof, no live call): model called drex_decide, tool returned
+'drex_decide error: DREX_API_KEY is not set in the environment OpenCode was started from.' (status completed; the agent kept running and reported it).
