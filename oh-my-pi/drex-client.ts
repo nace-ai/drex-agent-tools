@@ -38,7 +38,7 @@ interface Answer {
 	probabilities?: Record<string, number>;
 }
 
-export const CLIENT = "drex-agent-tools/oh-my-pi";
+export const CLIENT = "drex-oh-my-pi/0.1.0";
 const TIMEOUT_MS = 60_000;
 const MAX_RETRIES = 2;
 

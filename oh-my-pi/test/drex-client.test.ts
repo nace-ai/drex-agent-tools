@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { decide, summarize, validate, type DrexConfig } from "../drex-client";
+import { CLIENT, decide, summarize, validate, type DrexConfig } from "../drex-client";
 
 const fx = (n: string) => JSON.parse(readFileSync(new URL(`../../shared/fixtures/${n}`, import.meta.url), "utf8"));
 const cfg: DrexConfig = { apiKey: "test-key", baseUrl: "http://stub", model: "drex-latest" };
@@ -33,7 +33,7 @@ describe("fixtures pass through unchanged", () => {
 			expect(s.calls[0].url).toBe("http://stub/v1/systemone");
 			const sent = JSON.parse(String(s.calls[0].init.body));
 			expect(sent.questions).toEqual(req.questions);
-			expect((s.calls[0].init.headers as Record<string, string>)["X-Nace-Client"]).toBe("drex-agent-tools/oh-my-pi");
+			expect((s.calls[0].init.headers as Record<string, string>)["X-Nace-Client"]).toBe("drex-oh-my-pi/0.1.0");
 		});
 	}
 	test("summary of mixed", () => {
@@ -125,4 +125,9 @@ describe("failure handling", () => {
 		expect(await p).toEqual({ ok: false, error: "Cancelled" });
 		expect(sawAbort).toBe(true);
 	});
+});
+
+test("X-Nace-Client names this package and its version", () => {
+	const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+	expect(CLIENT).toBe(`${pkg.name}/${pkg.version}`);
 });

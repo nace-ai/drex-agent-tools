@@ -10,7 +10,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-CLIENT = "drex-agent-tools/hermes"
+CLIENT = "drex-hermes/0.1.0"
 DEFAULT_BASE_URL = "https://console.nace.ai"
 DEFAULT_MODEL = "drex-latest"
 TIMEOUT_S = 60

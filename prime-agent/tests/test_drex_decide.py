@@ -109,8 +109,8 @@ class FixtureTests(Base):
         self.assertEqual(sent["body"], req)
         h = {k.lower(): v for k, v in sent["headers"].items()}
         self.assertEqual(h["authorization"], f"Bearer {KEY}")
-        self.assertEqual(h["x-nace-client"], "drex-agent-tools/prime-agent")
-        self.assertEqual(h["user-agent"], "drex-agent-tools/prime-agent")
+        self.assertEqual(h["x-nace-client"], "drex-prime-agent/0.1.0")
+        self.assertEqual(h["user-agent"], "drex-prime-agent/0.1.0")
 
     async def test_noul(self):
         await self.check("noul")
@@ -348,6 +348,15 @@ class SummaryTests(unittest.TestCase):
     def test_score_clamped(self):
         r = {"answers": {"s": {"type": "score", "score": 9.0, "legend": ["a", "b"]}}}
         self.assertEqual(drex_decide.summarize(r), "s: score 9.00 (b)")
+
+
+class ClientNameTest(unittest.TestCase):
+    def test_client_names_prime_agent_and_the_package_version(self):
+        # The package is the generic drex-decide; the Traffic channel needs the agent's name.
+        import tomllib
+
+        meta = tomllib.loads((HERE.parent / "drex-decide" / "pyproject.toml").read_text())["project"]
+        self.assertEqual(drex_decide.CLIENT, f"drex-prime-agent/{meta['version']}")
 
 
 if __name__ == "__main__":
