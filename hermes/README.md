@@ -37,7 +37,7 @@ Check either install with `hermes plugins doctor ~/.hermes/plugins/drex-decide -
 | Variable | Default | |
 |---|---|---|
 | `DREX_API_KEY` | none | Required. |
-| `DREX_BASE_URL` | `https://drex.nace.ai` | Use `https://console.nace.ai` if the first host does not resolve. |
+| `DREX_BASE_URL` | `https://console.nace.ai` | API address. |
 | `DREX_MODEL` | `drex-latest` | The agent can also pass `model` per call. |
 
 The model never sees these values.

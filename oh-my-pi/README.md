@@ -17,7 +17,7 @@ omp -e /path/to/drex-agent-tools/oh-my-pi/index.ts
 
 To load it from a plain folder in every session, copy `index.ts` and `drex-client.ts` into `~/.omp/agent/extensions/drex/`.
 
-Optional settings: `DREX_BASE_URL` (default `https://drex.nace.ai`) and `DREX_MODEL` (default `drex-latest`).
+Optional settings: `DREX_BASE_URL` (default `https://console.nace.ai`) and `DREX_MODEL` (default `drex-latest`).
 
 ## Usage
 

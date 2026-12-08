@@ -9,7 +9,7 @@ Tools that let a coding agent ask [Drex](https://www.nace.ai/) for a decision in
 | [OpenCode](https://opencode.ai) | `"plugin": ["drex-opencode"]` in `opencode.json` | [`opencode/`](opencode/) |
 | Prime Agent | copy [`prime-agent/drex-decide`](prime-agent/drex-decide/) into `~/.prime/agent/skills/` | [`prime-agent/`](prime-agent/) |
 
-Each folder has the full install steps, usage and tests. Every tool reads `DREX_API_KEY` from the environment; get a key at <https://console.nace.ai>. `DREX_BASE_URL` (default `https://drex.nace.ai`) and `DREX_MODEL` (default `drex-latest`) are optional.
+Each folder has the full install steps, usage and tests. Every tool reads `DREX_API_KEY` from the environment; get a key at <https://console.nace.ai>. `DREX_BASE_URL` (default `https://console.nace.ai`) and `DREX_MODEL` (default `drex-latest`) are optional.
 
 ## Example
 

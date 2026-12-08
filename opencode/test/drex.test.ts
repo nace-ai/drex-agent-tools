@@ -70,9 +70,9 @@ test("model defaults: argument, then DREX_MODEL, then drex-latest", async () => 
   try {
     const base = { state: "x", questions: { q: { type: "noul", instructions: "?" } } };
     await decide(base, { env: s.env });
-    await decide(base, { env: { ...s.env, DREX_MODEL: "drex-v2.0" } });
-    await decide({ ...base, model: "drex-max-v1.1" }, { env: { ...s.env, DREX_MODEL: "drex-v2.0" } });
-    assert.deepEqual(s.seen.map((x) => JSON.parse(x.body).model), ["drex-latest", "drex-v2.0", "drex-max-v1.1"]);
+    await decide(base, { env: { ...s.env, DREX_MODEL: "drex-max-v1.2" } });
+    await decide({ ...base, model: "drex-latest" }, { env: { ...s.env, DREX_MODEL: "drex-max-v1.2" } });
+    assert.deepEqual(s.seen.map((x) => JSON.parse(x.body).model), ["drex-latest", "drex-max-v1.2", "drex-latest"]);
   } finally {
     s.close();
   }

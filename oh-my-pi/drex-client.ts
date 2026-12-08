@@ -45,7 +45,7 @@ const MAX_RETRIES = 2;
 export function configFromEnv(env: Record<string, string | undefined>): DrexConfig {
 	return {
 		apiKey: env.DREX_API_KEY || undefined,
-		baseUrl: (env.DREX_BASE_URL || "https://drex.nace.ai").replace(/\/+$/, ""),
+		baseUrl: (env.DREX_BASE_URL || "https://console.nace.ai").replace(/\/+$/, ""),
 		model: env.DREX_MODEL || "drex-latest",
 	};
 }

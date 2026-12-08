@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 __all__ = ["run", "drex_decide", "summarize"]
 
 CLIENT = "drex-agent-tools/prime-agent"
-DEFAULT_BASE_URL = "https://drex.nace.ai"
+DEFAULT_BASE_URL = "https://console.nace.ai"
 DEFAULT_MODEL = "drex-latest"
 PATH = "/v1/systemone"
 TIMEOUT_S = 60.0
@@ -272,7 +272,7 @@ async def run(state: str, questions: dict[str, Any], model: str | None = None) -
     if parts.scheme not in ("http", "https") or not parts.hostname:
         return _error(
             "configuration_error",
-            "DREX_BASE_URL must be an http(s) URL such as https://drex.nace.ai.",
+            "DREX_BASE_URL must be an http(s) URL such as https://console.nace.ai.",
         )
     scheme = parts.scheme
     host = parts.hostname

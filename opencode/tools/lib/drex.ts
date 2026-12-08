@@ -2,7 +2,7 @@
 // No OpenCode imports here: tests load this file directly with plain Node.
 
 export const CLIENT_ID = "drex-agent-tools/opencode";
-const DEFAULT_BASE_URL = "https://drex.nace.ai";
+const DEFAULT_BASE_URL = "https://console.nace.ai";
 const DEFAULT_MODEL = "drex-latest";
 const TIMEOUT_MS = 60_000;
 const MAX_RETRIES = 2;

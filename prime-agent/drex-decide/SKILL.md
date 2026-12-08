@@ -61,4 +61,4 @@ The call never raises. On failure it returns `{"error": {"type": ..., "message":
 - `authentication_error`: Drex rejected the API key.
 - `rate_limit_error`, `server_error`, `network_error`, `timeout`: already retried up to 2 times; tell the user, or try again later.
 
-Configuration is environment only: `DREX_API_KEY` (required), `DREX_BASE_URL` (default `https://drex.nace.ai`), `DREX_MODEL` (default `drex-latest`).
+Configuration is environment only: `DREX_API_KEY` (required), `DREX_BASE_URL` (default `https://console.nace.ai`), `DREX_MODEL` (default `drex-latest`).
