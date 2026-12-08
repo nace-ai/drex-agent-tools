@@ -136,11 +136,11 @@ class FixtureTests(Base):
         self.stub.default = (200, {}, fixture("noul.response.json"))
         await drex_decide.run(req["state"], req["questions"])
         self.assertEqual(self.stub.requests[-1]["body"]["model"], "drex-latest")
-        os.environ["DREX_MODEL"] = "drex-v2.0"
+        os.environ["DREX_MODEL"] = "drex-max-v1.2"
         await drex_decide.run(req["state"], req["questions"])
-        self.assertEqual(self.stub.requests[-1]["body"]["model"], "drex-v2.0")
-        await drex_decide.run(req["state"], req["questions"], model="drex-max-v1.1")
-        self.assertEqual(self.stub.requests[-1]["body"]["model"], "drex-max-v1.1")
+        self.assertEqual(self.stub.requests[-1]["body"]["model"], "drex-max-v1.2")
+        await drex_decide.run(req["state"], req["questions"], model="drex-latest")
+        self.assertEqual(self.stub.requests[-1]["body"]["model"], "drex-latest")
 
     async def test_state_never_truncated(self):
         big = "x" * 300_000
@@ -303,7 +303,7 @@ class FailureTests(Base):
         self.assertEqual(got["error"]["type"], "server_error")
 
     async def test_bad_base_url(self):
-        os.environ["DREX_BASE_URL"] = "drex.nace.ai"
+        os.environ["DREX_BASE_URL"] = "console.nace.ai"
         got = await drex_decide.run("s", self.Q)
         self.assertEqual(got["error"]["type"], "configuration_error")
         self.assertIn("DREX_BASE_URL", got["error"]["message"])

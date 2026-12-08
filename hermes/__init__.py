@@ -1,4 +1,4 @@
-"""drex_decide: Hermes plugin that asks Drex (https://drex.nace.ai) for typed decisions.
+"""drex_decide: Hermes plugin that asks Drex (https://console.nace.ai) for typed decisions.
 
 Standard library only. See SPEC.md in the repository root for the shared behaviour.
 """
@@ -11,7 +11,7 @@ import urllib.request
 from pathlib import Path
 
 CLIENT = "drex-agent-tools/hermes"
-DEFAULT_BASE_URL = "https://drex.nace.ai"
+DEFAULT_BASE_URL = "https://console.nace.ai"
 DEFAULT_MODEL = "drex-latest"
 TIMEOUT_S = 60
 MAX_RETRIES = 2

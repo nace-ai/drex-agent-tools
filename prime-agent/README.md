@@ -32,7 +32,7 @@ Environment variables only. The key is never part of the tool call.
 | Variable | Default | Meaning |
 |---|---|---|
 | `DREX_API_KEY` | none (required) | Your Drex API key |
-| `DREX_BASE_URL` | `https://drex.nace.ai` | API address |
+| `DREX_BASE_URL` | `https://console.nace.ai` | API address |
 | `DREX_MODEL` | `drex-latest` | Model, unless the call passes one |
 
 ## Use

@@ -30,7 +30,7 @@ Set the key in the shell that starts OpenCode. The model never sees it.
 ```sh
 export DREX_API_KEY=...            # required
 export DREX_MODEL=drex-latest      # optional, this is the default
-export DREX_BASE_URL=https://drex.nace.ai   # optional, this is the default
+export DREX_BASE_URL=https://console.nace.ai   # optional, this is the default
 ```
 
 ## Example
@@ -43,7 +43,7 @@ The tool returns one summary line, then the full Drex response unchanged:
 
 ```
 is_urgent: noul 0.985 | team: choice billing (0.994) | severity: score 2.32 (High severity)
-{"model":"drex-max-v1.1","answers":{...},"usage":{...},"evaluation_time_ms":...,"request_id":"req_..."}
+{"model":"drex-max-v1.2","answers":{...},"usage":{...},"evaluation_time_ms":...,"request_id":"req_..."}
 ```
 
 Full runs are in `evidence/npm-plugin-run.md` (plugin install) and `evidence/live-run.md` (copied tool).

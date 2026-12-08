@@ -17,7 +17,7 @@ A question is one of:
 
 ## Configuration (environment, never model-visible)
 
-`DREX_API_KEY` (required), `DREX_BASE_URL` (default `https://drex.nace.ai`), `DREX_MODEL` (default `drex-latest`).
+`DREX_API_KEY` (required), `DREX_BASE_URL` (default `https://console.nace.ai`), `DREX_MODEL` (default `drex-latest`).
 The request goes to `POST {DREX_BASE_URL}/v1/systemone` with `Authorization: Bearer <key>`.
 
 ## Output
