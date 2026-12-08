@@ -98,8 +98,8 @@ class FixtureTests(Base):
                 self.assertEqual(sent["path"], "/v1/systemone")
                 self.assertEqual(sent["body"], req)  # model defaults to drex-latest
                 self.assertEqual(sent["headers"]["Authorization"], f"Bearer {FAKE_KEY}")
-                self.assertEqual(sent["headers"]["X-Nace-Client"], "drex-agent-tools/hermes")
-                self.assertEqual(sent["headers"]["User-Agent"], "drex-agent-tools/hermes")
+                self.assertEqual(sent["headers"]["X-Nace-Client"], "drex-hermes/0.1.0")
+                self.assertEqual(sent["headers"]["User-Agent"], "drex-hermes/0.1.0")
 
     def test_model_precedence(self):
         req = fixture("noul.request.json")
@@ -246,6 +246,14 @@ class RegistrationTests(unittest.TestCase):
         os.environ.pop("DREX_API_KEY", None)
         out = json.loads(tool["handler"]({"state": "s", "questions": {"a": {"type": "noul", "instructions": "q"}}}, task_id="t"))
         self.assertIn("DREX_API_KEY", out["error"])
+
+
+class ClientNameTest(unittest.TestCase):
+    def test_client_names_this_package_and_its_version(self):
+        import tomllib
+
+        meta = tomllib.loads((PLUGIN / "pyproject.toml").read_text())["project"]
+        self.assertEqual(plugin.CLIENT, f"{meta['name']}/{meta['version']}")
 
 
 if __name__ == "__main__":

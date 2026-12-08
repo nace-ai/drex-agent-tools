@@ -32,7 +32,7 @@ Keep the raw response in the host's structured-details slot if it has one.
 - Missing `DREX_API_KEY`: error text names the variable and says nothing else about it. Never echo the key.
 - HTTP 401: "Drex rejected the API key". HTTP 422: pass through `error.message`. HTTP 429: honour `Retry-After`, retry at most 2 times, then report. 5xx and network errors: retry at most 2 times with 1 s then 2 s backoff, then report.
 - Timeout 60 s per attempt. Cancellation (where the host gives a signal) aborts the in-flight request.
-- Send header `X-Nace-Client: drex-agent-tools/<agent>` and a matching `User-Agent` so traffic is attributable.
+- Send header `X-Nace-Client: <package>/<version>` (`drex-opencode`, `drex-oh-my-pi`, `drex-hermes` or `drex-prime-agent`) and a matching `User-Agent`, so the Traffic page counts each agent on its own channel.
 
 ## Tests every adapter ships
 

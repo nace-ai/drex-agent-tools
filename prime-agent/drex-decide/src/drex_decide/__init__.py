@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 
 __all__ = ["run", "drex_decide", "summarize"]
 
-CLIENT = "drex-agent-tools/prime-agent"
+CLIENT = "drex-prime-agent/0.1.0"
 DEFAULT_BASE_URL = "https://console.nace.ai"
 DEFAULT_MODEL = "drex-latest"
 PATH = "/v1/systemone"
