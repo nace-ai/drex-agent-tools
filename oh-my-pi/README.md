@@ -1,4 +1,7 @@
-# drex_decide for Oh My Pi
+# drex_decide for Oh My Pi (archived)
+
+> [!NOTE]
+> Archived on 9 Dec 2026 and never published. Oh My Pi has Drex built in as its `judge` model role (see [Oh My Pi](https://console.nace.ai/docs/integrations/oh-my-pi) in the Drex docs), and the Pi coding agent's adapter is [`pi/`](../pi/), released as `@nace-ai/drex-pi`. The code stays here for reference and is not maintained.
 
 An [Oh My Pi](https://github.com/can1357/oh-my-pi) extension that gives the agent a `drex_decide` tool. The agent passes a `state` and typed questions to [Drex](https://www.nace.ai/) and gets a probability for every option back, then uses them in its next step.
 

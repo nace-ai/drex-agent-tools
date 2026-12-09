@@ -239,5 +239,5 @@ test("per-attempt timeout is retried as a network error", async () => {
 
 test("X-Nace-Client names this package and its version", () => {
   const pkg = JSON.parse(readFileSync(fileURLToPath(new URL("../package.json", import.meta.url)), "utf8"));
-  assert.equal(CLIENT_ID, `${pkg.name}/${pkg.version}`);
+  assert.equal(CLIENT_ID, `${pkg.name.replace(/^@nace-ai\//, "")}/${pkg.version}`);
 });

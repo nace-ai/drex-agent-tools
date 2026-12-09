@@ -129,5 +129,5 @@ describe("failure handling", () => {
 
 test("X-Nace-Client names this package and its version", () => {
 	const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-	expect(CLIENT).toBe(`${pkg.name}/${pkg.version}`);
+	expect(CLIENT).toBe(`${pkg.name.replace(/^@nace-ai\//, "")}/${pkg.version}`);
 });
