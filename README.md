@@ -4,6 +4,7 @@ Tools that let a coding agent ask [Drex](https://www.nace.ai/) for a decision in
 
 | Agent | Install | Details |
 |---|---|---|
+| [Pi](https://github.com/earendil-works/pi) | `pi install npm:drex-pi` | [`pi/`](pi/) |
 | [Oh My Pi](https://github.com/can1357/oh-my-pi) | `omp plugin install drex-oh-my-pi` | [`oh-my-pi/`](oh-my-pi/) |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | `uvx drex-hermes install` | [`hermes/`](hermes/) |
 | [OpenCode](https://opencode.ai) | `"plugin": ["drex-opencode"]` in `opencode.json` | [`opencode/`](opencode/) |
@@ -29,6 +30,7 @@ The transcript is in [`hermes/evidence/`](hermes/evidence/). Each folder has a r
 
 macOS, against the live Drex API:
 
+- Pi 1.4.0 (extension loading and the tool call; see [`pi/evidence/`](pi/evidence/))
 - Oh My Pi 18.20.2 with Bun 1.4.4
 - Hermes Agent 0.23.0
 - OpenCode 1.18.34

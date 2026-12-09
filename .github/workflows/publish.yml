@@ -1,5 +1,5 @@
-# Publishes the three packages. Run it from the Actions tab (pick a package) or by
-# publishing a GitHub release (all three).
+# Publishes the four packages. Run it from the Actions tab (pick a package) or by
+# publishing a GitHub release (all four).
 #
 # One-time setup, no tokens stored in this repo:
 #   PyPI: pypi.org > Publishing > add a pending publisher for project drex-hermes:
@@ -18,7 +18,7 @@ on:
       package:
         description: Package to publish
         type: choice
-        options: [all, drex-hermes, drex-oh-my-pi, drex-opencode]
+        options: [all, drex-hermes, drex-oh-my-pi, drex-opencode, drex-pi]
         default: all
 
 permissions:
@@ -60,6 +60,27 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: npm publish --access public --provenance
         working-directory: oh-my-pi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  drex-pi:
+    if: github.event_name == 'release' || inputs.package == 'all' || inputs.package == 'drex-pi'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile && bun test
+        working-directory: pi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+      - run: npm publish --access public --provenance
+        working-directory: pi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
