@@ -61,7 +61,7 @@ bun test                # 26 tests against a stub server and the shared fixtures
 bun live-check.ts       # one live call per fixture, with latency (needs DREX_API_KEY)
 ```
 
-What was checked against Pi 1.4.0 is in [`evidence/pi-load-and-live.md`](evidence/pi-load-and-live.md).
+A full Pi 1.4.0 session, and what else was checked, is in [`evidence/pi-load-and-live.md`](evidence/pi-load-and-live.md).
 
 ## Coming from Oh My Pi
 

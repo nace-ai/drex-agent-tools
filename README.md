@@ -30,7 +30,7 @@ The transcript is in [`hermes/evidence/`](hermes/evidence/). Each folder has a r
 
 macOS, against the live Drex API:
 
-- Pi 1.4.0 (extension loading and the tool call; see [`pi/evidence/`](pi/evidence/))
+- Pi 1.4.0 with Claude Haiku 4.5 through OpenRouter (see [`pi/evidence/`](pi/evidence/))
 - Oh My Pi 18.20.2 with Bun 1.4.4
 - Hermes Agent 0.23.0
 - OpenCode 1.18.34
