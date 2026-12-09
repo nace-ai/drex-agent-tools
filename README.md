@@ -2,13 +2,18 @@
 
 Tools that let a coding agent ask [Drex](https://www.nace.ai/) for a decision in the middle of a task. The agent sends a `state` (the situation) and typed questions, and Drex answers with a probability for every option: yes/no (`noul`), pick one (`choice`) or a score on ordered levels (`score`). The agent then branches on those numbers instead of guessing.
 
-| Agent | Install | Details |
-|---|---|---|
-| [Pi](https://github.com/earendil-works/pi) | `pi install npm:drex-pi` | [`pi/`](pi/) |
-| [Oh My Pi](https://github.com/can1357/oh-my-pi) | `omp plugin install drex-oh-my-pi` | [`oh-my-pi/`](oh-my-pi/) |
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | `uvx drex-hermes install` | [`hermes/`](hermes/) |
-| [OpenCode](https://opencode.ai) | `"plugin": ["drex-opencode"]` in `opencode.json` | [`opencode/`](opencode/) |
-| Prime Agent | copy [`prime-agent/drex-decide`](prime-agent/drex-decide/) into `~/.prime/agent/skills/` | [`prime-agent/`](prime-agent/) |
+This is the development repo. Each published tool is released from its own public repo:
+
+| Agent | Install | Public repo | Source here |
+|---|---|---|---|
+| [OpenCode](https://opencode.ai) | `"plugin": ["@nace-ai/drex-opencode"]` in `opencode.json` | [nace-ai/drex-opencode](https://github.com/nace-ai/drex-opencode) | [`opencode/`](opencode/) |
+| [Pi](https://github.com/earendil-works/pi) | `pi install npm:@nace-ai/drex-pi` | [nace-ai/drex-pi](https://github.com/nace-ai/drex-pi) | [`pi/`](pi/) |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | `uvx drex-hermes install` | [nace-ai/drex-hermes](https://github.com/nace-ai/drex-hermes) | [`hermes/`](hermes/) |
+| Prime Agent | copy [`prime-agent/drex-decide`](prime-agent/drex-decide/) into `~/.prime/agent/skills/` | not published | [`prime-agent/`](prime-agent/) |
+
+[`oh-my-pi/`](oh-my-pi/) is archived: Oh My Pi has Drex built in as its judge model, and the Pi adapter replaces it.
+
+A change here reaches users only when it is copied to the public repo and released there, with the version bumped in both places.
 
 Each folder has the full install steps, usage and tests. Every tool reads `DREX_API_KEY` from the environment; get a key at <https://console.nace.ai>. `DREX_BASE_URL` (default `https://console.nace.ai`) and `DREX_MODEL` (default `drex-latest`) are optional.
 

@@ -8,7 +8,7 @@ Add the plugin to `opencode.json` in your project, or to `~/.config/opencode/ope
 
 ```json
 {
-  "plugin": ["drex-opencode"]
+  "plugin": ["@nace-ai/drex-opencode"]
 }
 ```
 
