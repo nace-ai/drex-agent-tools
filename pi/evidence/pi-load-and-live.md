@@ -27,6 +27,67 @@ mixed   ok    246 ms  is_urgent: noul 0.979 | route: choice billing (0.969) | se
 
 The extension's `execute()` was then loaded the way Pi loads it and called with `mixed.request.json`. It returned `isError: false`, the summary line `is_urgent: noul 0.979 | route: choice billing (0.969) | severity: score 2.142 (high)` and `details.model` `drex-max-v1.2`.
 
-## Not yet run
+## A full Pi session
 
-A full Pi session in which a model decides to call `drex_decide`. Pi on this Mac has no model provider set up (`pi --list-models`: "No models available").
+Pi 1.4.0 in print mode (`pi -p --mode json --no-session -ne -e pi/ --model openrouter/anthropic/claude-haiku-4.5`), in an empty folder, with only drex-pi loaded. `DREX_API_KEY` and `OPENROUTER_API_KEY` were set for this one process. Neither key appears in the output: a grep for each key's prefix over the run's stdout and stderr finds nothing.
+
+Prompt:
+
+> A support ticket just came in: "My payouts have been failing for 3 days and I am losing customers." Use the drex_decide tool once to get a decision from Drex on three things: whether it is urgent (noul), which team should handle it (choice over billing, tech, sales), and how severe it is (score over low, medium, high, critical). Then create a file triage.txt in the current directory with one line "team: <team>", one line "urgent: <yes or no>" and one line "severity: <label>". Finally say in one sentence what you wrote.
+
+The model's `drex_decide` call:
+
+```json
+{
+ "state": "Support ticket: \"My payouts have been failing for 3 days and I am losing customers.\"",
+ "questions": {
+  "urgent": {
+   "type": "noul",
+   "instructions": "Is this support ticket urgent?"
+  },
+  "team": {
+   "type": "choice",
+   "instructions": "Which team should handle this issue?",
+   "criteria": {
+    "billing": "Handles payment and payout systems",
+    "tech": "Handles technical infrastructure and debugging",
+    "sales": "Handles customer relationships and retention"
+   }
+  },
+  "severity": {
+   "type": "score",
+   "instructions": "How severe is this issue?",
+   "criteria": [
+    "low",
+    "medium",
+    "high",
+    "critical"
+   ]
+  }
+ }
+}
+```
+
+What the tool returned (first line, then the start of the JSON):
+
+```text
+urgent: noul 0.989 | team: choice billing (0.992) | severity: score 2.452 (high)
+{
+  "model": "drex-max-v1.2",
+  "answers": {
+    "urgent": {
+      "type": "noul",
+...
+```
+
+Then the model called `write` with `'team: billing\nurgent: yes\nseverity: high\n'` for `triage.txt`, and ended with:
+
+> I've triaged the ticket as urgent and high severity for the billing team to handle immediately due to critical impact on customer revenue and retention.
+
+`triage.txt`:
+
+```text
+team: billing
+urgent: yes
+severity: high
+```
