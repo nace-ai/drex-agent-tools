@@ -1,4 +1,0 @@
-noul    ok    557 ms  is_refund: noul 0.988
-choice  ok    278 ms  next: choice retry (0.382)
-score   ok    236 ms  severity: score 2.948 (critical)
-mixed   ok    246 ms  is_urgent: noul 0.979 | route: choice billing (0.969) | severity: score 2.142 (high)

@@ -1,3 +1,0 @@
-# Pi supplies its own packages at runtime; tests need only typebox.
-[install]
-peer = false
