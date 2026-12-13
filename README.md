@@ -1,46 +1,112 @@
-# drex-agent-tools
+<p align="center">
+  <a href="https://nace.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/nace-logo-white.svg"><img src="docs/assets/nace-logo-black.svg" alt="Nace" height="40"></picture></a>
+</p>
 
-Tools that let a coding agent ask [Drex](https://www.nace.ai/) for a decision in the middle of a task. The agent sends a `state` (the situation) and typed questions, and Drex answers with a probability for every option: yes/no (`noul`), pick one (`choice`) or a score on ordered levels (`score`). The agent then branches on those numbers instead of guessing.
+<h1 align="center">Drex tools for coding agents</h1>
 
-This is the development repo. Each published tool is released from its own public repo:
+<p align="center"><b>Let your coding agent ask Drex for a decision and get a probability for every option.</b></p>
 
-| Agent | Install | Public repo | Source here |
-|---|---|---|---|
-| [OpenCode](https://opencode.ai) | `"plugin": ["@nace-ai/drex-opencode"]` in `opencode.json` | [nace-ai/drex-opencode](https://github.com/nace-ai/drex-opencode) | [`opencode/`](opencode/) |
-| [Pi](https://github.com/earendil-works/pi) | `pi install npm:@nace-ai/drex-pi` | [nace-ai/drex-pi](https://github.com/nace-ai/drex-pi) | [`pi/`](pi/) |
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | `uvx drex-hermes install` | [nace-ai/drex-hermes](https://github.com/nace-ai/drex-hermes) | [`hermes/`](hermes/) |
-| Prime Agent | copy [`prime-agent/drex-decide`](prime-agent/drex-decide/) into `~/.prime/agent/skills/` | not published | [`prime-agent/`](prime-agent/) |
+<p align="center">
+  <a href="https://github.com/nace-ai/drex-agent-tools/actions/workflows/ci.yml"><img src="https://github.com/nace-ai/drex-agent-tools/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Apache-2.0 license"></a>
+</p>
 
-[`oh-my-pi/`](oh-my-pi/) is archived: Oh My Pi has Drex built in as its judge model, and the Pi adapter replaces it.
+`drex_decide` is a tool a coding agent calls in the middle of a task when it needs a judgment: is this urgent, which team owns it, how severe is it. The agent describes the situation as `state` and asks one or more typed questions. [Drex](https://console.nace.ai/docs/drex), Nace's decision models, answers each with a probability for every option, and the agent branches on those numbers instead of guessing.
 
-A change here reaches users only when it is copied to the public repo and released there, with the version bumped in both places.
+[Pick your agent](#pick-your-agent) · [How it works](#how-it-works) · [Example](#example) · [Specification](SPEC.md)
 
-Each folder has the full install steps, usage and tests. Every tool reads `DREX_API_KEY` from the environment; get a key at <https://console.nace.ai>. `DREX_BASE_URL` (default `https://console.nace.ai`) and `DREX_MODEL` (default `drex-latest`) are optional.
+## Pick your agent
+
+| Agent | Install | Package | Code | Docs |
+|---|---|---|---|---|
+| [OpenCode](https://opencode.ai) | `"plugin": ["@nace-ai/drex-opencode"]` in `opencode.json` | [![npm](https://img.shields.io/npm/v/@nace-ai/drex-opencode)](https://www.npmjs.com/package/@nace-ai/drex-opencode) | [drex-opencode](https://github.com/nace-ai/drex-opencode) | [Guide](https://console.nace.ai/docs/integrations/opencode) |
+| [Pi](https://github.com/earendil-works/pi) | `pi install npm:@nace-ai/drex-pi` | [![npm](https://img.shields.io/npm/v/@nace-ai/drex-pi)](https://www.npmjs.com/package/@nace-ai/drex-pi) | [drex-pi](https://github.com/nace-ai/drex-pi) | [Guide](https://console.nace.ai/docs/integrations/pi) |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | `uvx drex-hermes install` | [![PyPI](https://img.shields.io/pypi/v/drex-hermes)](https://pypi.org/project/drex-hermes/) | [drex-hermes](https://github.com/nace-ai/drex-hermes) | [Guide](https://console.nace.ai/docs/integrations/hermes) |
+| Prime Agent | copy [`prime-agent/drex-decide`](prime-agent/drex-decide/) into `~/.prime/agent/skills/` | none | [`prime-agent/`](prime-agent/) | [README](prime-agent/README.md) |
+| [Oh My Pi](https://github.com/can1357/oh-my-pi) | built in: set its `judge` model role to Drex | none | upstream | [Guide](https://console.nace.ai/docs/integrations/oh-my-pi) |
+
+For Claude Code, see the [Drex command gate](https://console.nace.ai/docs/integrations/claude-code-command-gate) and the skill in [nace-ai/drex-agent-skills](https://github.com/nace-ai/drex-agent-skills).
+
+## Configure
+
+Every tool reads its settings from the environment of the shell that starts the agent. The model never sees the key.
+
+```sh
+export DREX_API_KEY=...                        # required, from https://console.nace.ai
+export DREX_MODEL=drex-latest                  # optional, this is the default
+export DREX_BASE_URL=https://console.nace.ai   # optional, this is the default
+```
+
+## How it works
+
+The agent calls `drex_decide` with a `state` and named questions. Each question has one of three types:
+
+| Type | Asks | Drex returns |
+|---|---|---|
+| `noul` | a yes/no question | the probability of yes |
+| `choice` | pick one of named options | a probability for each option |
+| `score` | a level on an ordered scale | a probability for each level and the expected score |
+
+The tool sends one `POST /v1/systemone` request and hands the full response back to the agent unchanged. Every tool behaves the same way, as set out in [SPEC.md](SPEC.md):
+
+- It checks the input before sending, so a malformed question fails fast with the path that is wrong and costs nothing.
+- It never throws. A failure comes back as an error result and the agent keeps running.
+- It retries rate limits (honouring `Retry-After`), server errors and network errors twice, and gives up on each attempt after 60 seconds.
+- It never echoes the API key.
 
 ## Example
 
-From a real Hermes run. The agent got a support ticket, "My payouts have been failing for 3 days and I am losing customers.", and made one `drex_decide` call with three questions. Drex returned `is_urgent` 0.989, `route` billing (0.967) and `severity` 2.13 on a four-level scale (high). The agent wrote its triage note from those numbers:
+From a real Hermes Agent run. The agent got a support ticket, "My payouts have been failing for 3 days and I am losing customers.", and made one `drex_decide` call with three questions:
+
+```json
+{
+  "state": "My payouts have been failing for 3 days and I am losing customers.",
+  "questions": {
+    "is_urgent": { "type": "noul", "instructions": "Does this convey urgency?" },
+    "route": {
+      "type": "choice",
+      "instructions": "Which team should handle this?",
+      "criteria": { "billing": "Billing or payouts", "tech": "Technical bug", "sales": "Sales inquiry" }
+    },
+    "severity": {
+      "type": "score",
+      "instructions": "How severe is the issue?",
+      "criteria": ["low", "medium", "high", "critical"]
+    }
+  }
+}
+```
+
+Drex returned `is_urgent` 0.989, `route` billing (0.967) and `severity` 2.13 on the four-level scale (high). The agent wrote its triage note from those numbers:
 
 ```text
 Route to Billing (route: billing). Page on-call (is_urgent: 0.98875, severity: 2.1278).
 ```
 
-The transcript is in [`hermes/evidence/`](hermes/evidence/). Each folder has a real run like it.
+## What's in this repository
 
-## Shared behavior
+- [`SPEC.md`](SPEC.md): the behavior every `drex_decide` tool shares: inputs, request, output, failures and the tests each one ships.
+- [`shared/fixtures/`](shared/fixtures/): real API requests and responses that every tool's tests replay.
+- [`prime-agent/`](prime-agent/): the Prime Agent skill, its tests and transcripts of real sessions.
 
-[`SPEC.md`](SPEC.md) defines the tool's inputs, output and failure behavior, and [`shared/fixtures/`](shared/fixtures/) holds real API requests and responses that every tool's tests replay. Every tool validates input before sending a request, never throws, and retries 429, 5xx and network errors twice.
+The OpenCode, Pi and Hermes tools are developed and released from their own repositories, linked above.
 
-## Tested with
+## Development
 
-macOS, against the live Drex API:
+```sh
+git clone https://github.com/nace-ai/drex-agent-tools.git
+cd drex-agent-tools/prime-agent
+python3 -m unittest discover -s tests -v
+```
 
-- Pi 1.4.0 with Claude Haiku 4.5 through OpenRouter (see [`pi/evidence/`](pi/evidence/))
-- Oh My Pi 18.20.2 with Bun 1.4.4
-- Hermes Agent 0.23.0
-- OpenCode 1.18.34
-- Prime Agent 0.10.3
+The tests replay the shared fixtures against a local stub server. They need no network and no key.
 
-## License
+## Support and contributing
 
-[Apache-2.0](LICENSE)
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report bugs through [GitHub Issues](https://github.com/nace-ai/drex-agent-tools/issues) in the repository of the tool you use, with the agent and tool versions and a small example. Remove keys and private data from reports.
+
+## License and trademarks
+
+[Apache-2.0](LICENSE). Nace artwork belongs to Nace AI. The software license does not grant trademark rights.
+
+These tools are maintained by Nace AI. Names of the agents describe compatibility, not sponsorship or endorsement by their owners.

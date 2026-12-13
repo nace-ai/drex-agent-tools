@@ -32,7 +32,7 @@ Keep the raw response in the host's structured-details slot if it has one.
 - Missing `DREX_API_KEY`: error text names the variable and says nothing else about it. Never echo the key.
 - HTTP 401: "Drex rejected the API key". HTTP 422: pass through `error.message`. HTTP 429: honour `Retry-After`, retry at most 2 times, then report. 5xx and network errors: retry at most 2 times with 1 s then 2 s backoff, then report.
 - Timeout 60 s per attempt. Cancellation (where the host gives a signal) aborts the in-flight request.
-- Send header `X-Nace-Client: <package>/<version>` (`drex-opencode`, `drex-pi`, `drex-oh-my-pi`, `drex-hermes` or `drex-prime-agent`) and a matching `User-Agent`, so the Traffic page counts each agent on its own channel.
+- Send header `X-Nace-Client: <package>/<version>` (`drex-opencode`, `drex-pi`, `drex-hermes` or `drex-prime-agent`; the archived Oh My Pi plugin sent `drex-oh-my-pi`) and a matching `User-Agent`, so Drex can tell the agents apart.
 
 ## Tests every adapter ships
 
@@ -44,13 +44,13 @@ Keep the raw response in the host's structured-details slot if it has one.
 
 ## Evidence
 
-One real call from inside the agent against `drex-latest`, with the transcript or log in `<agent>/evidence/` (key redacted by never printing it; check with grep for `nace_sk_` before committing).
+One real call from inside the agent against `drex-latest`, with the transcript or log kept in the tool's repository (key redacted by never printing it; check with grep for `nace_sk_` before committing).
 
-## Decisions made while building the four adapters
+## Decisions made while building the adapters
 
 - Each question needs a non-empty `instructions`; an unknown `type` is rejected locally. Both errors name the path.
 - A host with no error flag on tool results (OpenCode) returns text starting `drex_decide error:` and sets `metadata.error`. A host with a JSON-only result (Hermes) returns `{"error": "..."}`.
 - Hosts with no summary slot (Hermes) return the response JSON only, with no summary line.
-- A timeout counts as a retryable network error. Other 4xx statuses are reported with the API message and not retried. A 429 `Retry-After` wait is capped (30 s in Oh My Pi and Prime Agent, 60 s in Hermes and OpenCode).
-- Score summary label is `legend[round(score)]`, clamped to the legend. The OpenRouter route returns `legend` as an object, the Drex route as an array.
-- Cancellation is supported where the host passes a signal (Oh My Pi, OpenCode); Hermes gives handlers none.
+- A timeout counts as a retryable network error. Other 4xx statuses are reported with the API message and not retried. A 429 `Retry-After` wait is capped (30 s in Prime Agent and the archived Oh My Pi plugin, 60 s in Hermes and OpenCode).
+- Score summary label is `legend[round(score)]`, clamped to the legend.
+- Cancellation is supported where the host passes a signal (OpenCode, Pi, Prime Agent); Hermes gives handlers none.

@@ -353,10 +353,12 @@ class SummaryTests(unittest.TestCase):
 class ClientNameTest(unittest.TestCase):
     def test_client_names_prime_agent_and_the_package_version(self):
         # The package is the generic drex-decide; the Traffic channel needs the agent's name.
-        import tomllib
+        import re
 
-        meta = tomllib.loads((HERE.parent / "drex-decide" / "pyproject.toml").read_text())["project"]
-        self.assertEqual(drex_decide.CLIENT, f"drex-prime-agent/{meta['version']}")
+        # tomllib is 3.11+ and the skill supports 3.10, so read the one line directly.
+        pyproject = (HERE.parent / "drex-decide" / "pyproject.toml").read_text()
+        version = re.search(r'^version = "([^"]+)"$', pyproject, re.M).group(1)
+        self.assertEqual(drex_decide.CLIENT, f"drex-prime-agent/{version}")
 
 
 if __name__ == "__main__":
