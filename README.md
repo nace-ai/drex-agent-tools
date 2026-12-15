@@ -23,6 +23,7 @@
 | [Pi](https://github.com/earendil-works/pi) | `pi install npm:@nace-ai/drex-pi` | [![npm](https://img.shields.io/npm/v/@nace-ai/drex-pi)](https://www.npmjs.com/package/@nace-ai/drex-pi) | [drex-pi](https://github.com/nace-ai/drex-pi) | [Guide](https://console.nace.ai/docs/integrations/pi) |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | `uvx drex-hermes install` | [![PyPI](https://img.shields.io/pypi/v/drex-hermes)](https://pypi.org/project/drex-hermes/) | [drex-hermes](https://github.com/nace-ai/drex-hermes) | [Guide](https://console.nace.ai/docs/integrations/hermes) |
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | `gemini extensions install https://github.com/nace-ai/drex-gemini-cli` | [![release](https://img.shields.io/github/v/release/nace-ai/drex-gemini-cli)](https://github.com/nace-ai/drex-gemini-cli/releases) | [drex-gemini-cli](https://github.com/nace-ai/drex-gemini-cli) | [Guide](https://console.nace.ai/docs/integrations/gemini-cli) |
+| [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli) | `agy plugin install https://github.com/nace-ai/drex-antigravity` | [![release](https://img.shields.io/github/v/release/nace-ai/drex-antigravity)](https://github.com/nace-ai/drex-antigravity/releases) | [drex-antigravity](https://github.com/nace-ai/drex-antigravity) | [Guide](https://console.nace.ai/docs/integrations/antigravity) |
 | [Factory Droid](https://factory.ai) | `droid plugin marketplace add nace-ai/drex-droid`, then `droid plugin install drex@drex-droid` | [![release](https://img.shields.io/github/v/release/nace-ai/drex-droid)](https://github.com/nace-ai/drex-droid/releases) | [drex-droid](https://github.com/nace-ai/drex-droid) | [Guide](https://console.nace.ai/docs/integrations/droid) |
 | [Goose](https://github.com/aaif-goose/goose) | add the extension `npx -y @nace-ai/drex-goose` | [![npm](https://img.shields.io/npm/v/@nace-ai/drex-goose)](https://www.npmjs.com/package/@nace-ai/drex-goose) | [drex-goose](https://github.com/nace-ai/drex-goose) | [Guide](https://console.nace.ai/docs/integrations/goose) |
 | [Freehand](https://github.com/microsoft/FreeHand) | `uvx drex-freehand install` | [![PyPI](https://img.shields.io/pypi/v/drex-freehand)](https://pypi.org/project/drex-freehand/) | [drex-freehand](https://github.com/nace-ai/drex-freehand) | [Guide](https://console.nace.ai/docs/integrations/freehand) |
@@ -93,7 +94,7 @@ Route to Billing (route: billing). Page on-call (is_urgent: 0.98875, severity: 2
 - [`shared/fixtures/`](shared/fixtures/): real API requests and responses that every tool's tests replay.
 - [`prime-agent/`](prime-agent/): the Prime Agent skill, its installer (published to PyPI as `drex-prime-agent`), its tests and transcripts of real sessions.
 
-The OpenCode, Pi, Hermes, Gemini CLI, Droid, Goose and Freehand tools are developed and released from their own repositories, linked above.
+The OpenCode, Pi, Hermes, Gemini CLI, Antigravity, Droid, Goose and Freehand tools are developed and released from their own repositories, linked above.
 
 ## Development
 
