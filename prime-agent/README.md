@@ -2,28 +2,34 @@
 
 Your Prime Agent can ask Drex to make a decision: yes/no, pick one option, or score on a scale. The answer comes back with probabilities, and the agent uses it in its next step.
 
-Tested with Prime Agent 0.10.3 on macOS (Apple silicon).
+Tested with Prime Agent 0.10.8 on macOS (Apple silicon).
 
 ## Install
 
 1. Install Prime Agent: `curl -fsSL https://app.primeintellect.ai/prime-agent/install.sh | sh`
-2. Copy the skill into your user skills folder:
+2. Install the skill into your user skills folder, `~/.prime/agent/skills/drex-decide` (or under `$PRIME_AGENT_CODING_AGENT_DIR` when you set it):
 
 ```bash
-mkdir -p ~/.prime/agent/skills
-cp -R drex-decide ~/.prime/agent/skills/
+uvx drex-prime-agent install
 ```
 
-3. Export your Drex key in the shell that starts Prime Agent, then start a new session:
+   Without [uv](https://docs.astral.sh/uv/): `pipx run drex-prime-agent install`. From a checkout of this repository: `cp -R drex-decide ~/.prime/agent/skills/`.
+
+3. Export your Drex key in the shell that starts Prime Agent, then start a new session. Get a key by signing in at https://console.nace.ai/dashboard and creating one under **API Keys**.
 
 ```bash
 export DREX_API_KEY=...   # your Drex key
 prime-agent
 ```
 
-Prime Agent installs the skill into its Python kernel when a new session starts. Check that it was found with `prime-agent prompt | grep -A3 "<name>drex-decide"`: the entry should say `<type>python</type>`.
+Prime Agent installs the skill into its Python kernel when a new session starts. Check that it was found with `prime-agent skills`: the `drex-decide` line should say `active`.
 
-Put the skill in the user folder, not in a project's `.prime/agent/skills/`. Prime Agent only loads project skills as instructions and does not run their Python.
+To update, run `uvx drex-prime-agent@latest install --force`. Without `--force` the installer leaves a skill folder that differs from its own version alone.
+
+Two places make Prime Agent load only the skill's instructions and not its Python, and `prime-agent skills` then says `active as markdown (project Python code is not loaded)`:
+
+- a project's `.prime/agent/skills/`: keep the skill in the user folder;
+- your home folder as the working directory, where the user folder is also the project's: start Prime Agent in a project folder.
 
 ## Configure
 
@@ -76,6 +82,13 @@ Each attempt times out after 60 seconds, so a stalled server gives an answer aft
 cd prime-agent && python3 -m unittest discover -s tests -v
 ```
 
-They cover the five shared fixtures, local validation, a missing key, retries, timeouts and cancellation against a stub server. They need no network and no key.
+They cover the installer and the five shared fixtures, local validation, a missing key, retries, timeouts and cancellation against a stub server. They need no network and no key.
 
 `evidence/` holds transcripts from real sessions: the agent finds the skill, calls Drex, and writes a routing file from the answer.
+
+## Release
+
+The installer is published to PyPI as [`drex-prime-agent`](https://pypi.org/project/drex-prime-agent/) by trusted publishing, so no token is stored.
+
+1. Bump `version` in both `pyproject.toml` and `drex-decide/pyproject.toml`, and `CLIENT` in `drex-decide/src/drex_decide/__init__.py`. The tests check that the three match.
+2. Merge to `main`, then create a GitHub release tagged `drex-prime-agent-v<version>`. `.github/workflows/publish-prime-agent.yml` checks the tag, runs the tests, builds and publishes.

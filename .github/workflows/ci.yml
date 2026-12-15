@@ -18,6 +18,11 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
         working-directory: prime-agent
+      - name: The wheel carries the skill
+        working-directory: prime-agent
+        run: |
+          pipx run build
+          python -m zipfile -l dist/*.whl | grep -q 'drex_prime_agent/skill/drex-decide/src/drex_decide/__init__.py'
   fixtures:
     runs-on: ubuntu-latest
     steps:
