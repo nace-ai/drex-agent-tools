@@ -136,9 +136,9 @@ class FixtureTests(Base):
         self.stub.default = (200, {}, fixture("noul.response.json"))
         await drex_decide.run(req["state"], req["questions"])
         self.assertEqual(self.stub.requests[-1]["body"]["model"], "drex-latest")
-        os.environ["DREX_MODEL"] = "drex-max-v1.2"
+        os.environ["DREX_MODEL"] = "drex-max-v2"
         await drex_decide.run(req["state"], req["questions"])
-        self.assertEqual(self.stub.requests[-1]["body"]["model"], "drex-max-v1.2")
+        self.assertEqual(self.stub.requests[-1]["body"]["model"], "drex-max-v2")
         await drex_decide.run(req["state"], req["questions"], model="drex-latest")
         self.assertEqual(self.stub.requests[-1]["body"]["model"], "drex-latest")
 
