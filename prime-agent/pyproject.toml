@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "drex-prime-agent"
+version = "0.1.0"
+description = "Prime Agent skill: calibrated decisions (noul, choice, score) from Drex, called from Prime Agent's Python kernel."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Nace.AI" }]
+dependencies = []
+keywords = ["prime-agent", "agent-skills", "drex", "nace", "decision"]
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Repository = "https://github.com/nace-ai/drex-agent-tools"
+Source = "https://github.com/nace-ai/drex-agent-tools/tree/main/prime-agent"
+
+[project.scripts]
+drex-prime-agent = "drex_prime_agent.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/drex_prime_agent"]
+exclude = ["__pycache__", "*.pyc"]
+
+# The skill folder ships inside the installer; it is what `drex-prime-agent install` copies.
+[tool.hatch.build.targets.wheel.force-include]
+"drex-decide" = "drex_prime_agent/skill/drex-decide"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "drex-decide", "README.md", "LICENSE", "pyproject.toml"]
+exclude = ["__pycache__", "*.pyc"]

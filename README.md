@@ -26,7 +26,7 @@
 | [Factory Droid](https://factory.ai) | `droid plugin marketplace add nace-ai/drex-droid`, then `droid plugin install drex@drex-droid` | [![release](https://img.shields.io/github/v/release/nace-ai/drex-droid)](https://github.com/nace-ai/drex-droid/releases) | [drex-droid](https://github.com/nace-ai/drex-droid) | [Guide](https://console.nace.ai/docs/integrations/droid) |
 | [Goose](https://github.com/aaif-goose/goose) | add the extension `npx -y @nace-ai/drex-goose` | [![npm](https://img.shields.io/npm/v/@nace-ai/drex-goose)](https://www.npmjs.com/package/@nace-ai/drex-goose) | [drex-goose](https://github.com/nace-ai/drex-goose) | [Guide](https://console.nace.ai/docs/integrations/goose) |
 | [Freehand](https://github.com/microsoft/FreeHand) | `uvx drex-freehand install` | [![PyPI](https://img.shields.io/pypi/v/drex-freehand)](https://pypi.org/project/drex-freehand/) | [drex-freehand](https://github.com/nace-ai/drex-freehand) | [Guide](https://console.nace.ai/docs/integrations/freehand) |
-| Prime Agent | copy [`prime-agent/drex-decide`](prime-agent/drex-decide/) into `~/.prime/agent/skills/` | none | [`prime-agent/`](prime-agent/) | [README](prime-agent/README.md) |
+| [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) | `uvx drex-prime-agent install` | [![PyPI](https://img.shields.io/pypi/v/drex-prime-agent)](https://pypi.org/project/drex-prime-agent/) | [`prime-agent/`](prime-agent/) | [README](prime-agent/README.md) |
 | [Oh My Pi](https://github.com/can1357/oh-my-pi) | built in: set its `judge` model role to Drex | none | upstream | [Guide](https://console.nace.ai/docs/integrations/oh-my-pi) |
 
 For Claude Code, see the [Drex command gate](https://console.nace.ai/docs/integrations/claude-code-command-gate) and the skill in [nace-ai/drex-agent-skills](https://github.com/nace-ai/drex-agent-skills).
@@ -91,7 +91,7 @@ Route to Billing (route: billing). Page on-call (is_urgent: 0.98875, severity: 2
 
 - [`SPEC.md`](SPEC.md): the behavior every `drex_decide` tool shares: inputs, request, output, failures and the tests each one ships.
 - [`shared/fixtures/`](shared/fixtures/): real API requests and responses that every tool's tests replay.
-- [`prime-agent/`](prime-agent/): the Prime Agent skill, its tests and transcripts of real sessions.
+- [`prime-agent/`](prime-agent/): the Prime Agent skill, its installer (published to PyPI as `drex-prime-agent`), its tests and transcripts of real sessions.
 
 The OpenCode, Pi, Hermes, Gemini CLI, Droid, Goose and Freehand tools are developed and released from their own repositories, linked above.
 
